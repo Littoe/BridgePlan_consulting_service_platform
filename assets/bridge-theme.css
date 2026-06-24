@@ -1,0 +1,313 @@
+/**
+ * 桥梁计划 · 千殊教育 — 合作方展示同款视觉（测验页）
+ * 设计令牌见 design-tokens.json
+ */
+:root {
+  --bridge-gradient-top: #a5a8c7;
+  --bridge-gradient-bottom: #ebebef;
+  --bridge-blue: #2e75b6;
+  --bridge-text: #1a1a1a;
+  --bridge-muted: #4a4a4a;
+  /* 文字栏：白底 30% 不透明度（0=全透明），白边 */
+  --bridge-panel: rgba(255, 255, 255, 0.3);
+  --bridge-panel-border: rgba(255, 255, 255, 0.95);
+  --bridge-font: "SimSun", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", serif;
+}
+
+.bridge-quiz-page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--bridge-font);
+  color: var(--bridge-text);
+  background: transparent;
+  position: relative;
+}
+
+/* 背景固定，正文/面板随滚轮在背景之上滑动 */
+.bridge-quiz-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--bridge-gradient-top) 0%,
+    var(--bridge-gradient-bottom) 72%,
+    #f4f4f7 100%
+  );
+}
+
+.bridge-quiz-page .bg-watermark {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 5rem 7rem;
+  padding: 2rem;
+  transform: rotate(-32deg);
+  opacity: 1;
+}
+
+.bridge-quiz-page .bg-watermark span {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(46, 117, 182, 0.09);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.bridge-quiz-page > header,
+.bridge-quiz-page > main {
+  position: relative;
+  z-index: 1;
+}
+
+.bridge-header {
+  text-align: center;
+  padding: 2rem 1.5rem 1.5rem;
+  color: var(--bridge-text);
+  background: transparent;
+}
+
+.bridge-header .company-line {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  color: var(--bridge-muted);
+  letter-spacing: 0.06em;
+}
+
+.bridge-header .title-main {
+  margin: 1rem 0 0;
+  font-size: clamp(1.75rem, 4.5vw, 2.15rem);
+  font-weight: 700;
+  color: var(--bridge-blue);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.bridge-header .title-sub {
+  display: inline-block;
+  margin: 0.85rem 0 0;
+  padding: 0.18rem 0.65rem;
+  font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+  font-weight: 700;
+  color: var(--bridge-text);
+  background: #e8e8ec;
+  line-height: 1.35;
+}
+
+.bridge-header .slogan {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--bridge-text);
+  line-height: 1.5;
+}
+
+.bridge-header .header-rule {
+  margin: 1.35rem auto 0;
+  max-width: 36rem;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+}
+
+.bridge-header .header-desc {
+  margin: 1.1rem auto 0;
+  max-width: 40rem;
+  font-size: 0.8rem;
+  color: var(--bridge-muted);
+  line-height: 1.55;
+}
+
+.bridge-quiz-page main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.bridge-quiz-page .panel {
+  background: var(--bridge-panel);
+  border: 1px solid var(--bridge-panel-border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 4px 16px rgba(46, 117, 182, 0.08);
+}
+
+.bridge-intro .intro-heading {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bridge-blue);
+}
+
+.bridge-intro .intro-body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--bridge-text);
+}
+
+.bridge-intro .intro-body em,
+.bridge-intro .intro-body .hl,
+.bridge-intro .intro-line .hl {
+  font-style: normal;
+  color: var(--bridge-blue);
+  font-weight: 600;
+}
+
+.bridge-quiz-page .q {
+  border: 1px solid var(--bridge-panel-border);
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+  margin-bottom: 4.7rem;
+  background: var(--bridge-panel);
+  box-shadow: 0 4px 14px rgba(46, 117, 182, 0.06);
+}
+
+.bridge-quiz-page .q h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--bridge-text);
+}
+
+.bridge-quiz-page .q .q-type {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--bridge-blue);
+  font-weight: 600;
+}
+
+.bridge-quiz-page .opt {
+  margin-top: 0.4rem;
+  display: block;
+  font-size: 0.9rem;
+  color: var(--bridge-text);
+}
+
+.bridge-quiz-page button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+  background: var(--bridge-blue);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.bridge-quiz-page button:hover {
+  background: #245f94;
+}
+
+.bridge-quiz-page button.secondary {
+  background: var(--bridge-button-secondary-bg, rgba(255, 255, 255, 0.8));
+  color: var(--bridge-blue);
+  border: 1px solid rgba(46, 117, 182, 0.35);
+}
+
+.bridge-quiz-page code {
+  font-size: 0.85em;
+  color: var(--bridge-blue);
+}
+
+.bridge-quiz-page #auditPanel {
+  /* 开发/校验用：默认折叠感，仍保留功能 */
+}
+
+.bridge-quiz-page .audit-hint,
+.bridge-quiz-page .panel > p[style] {
+  color: var(--bridge-muted) !important;
+}
+
+.bridge-quiz-page #result .notice-major {
+  border: 1px solid var(--bridge-panel-border);
+  background: var(--bridge-panel);
+}
+
+.bridge-quiz-page #subjectiveSummary {
+  padding: 0;
+}
+
+.bridge-quiz-page .result-block {
+  margin-bottom: 1rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--bridge-panel-border);
+  background: var(--bridge-panel);
+  box-shadow: 0 4px 16px rgba(46, 117, 182, 0.08);
+}
+
+.bridge-quiz-page .result-block-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bridge-blue);
+  border-bottom: 2px solid rgba(46, 117, 182, 0.25);
+  padding-bottom: 0.4rem;
+}
+
+.bridge-quiz-page .top5-hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.84rem;
+  color: var(--bridge-blue);
+  font-weight: 600;
+}
+
+.bridge-quiz-page .result-main-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.45rem, 3.5vw, 1.85rem);
+  font-weight: 700;
+  color: var(--bridge-blue);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.bridge-quiz-page .embed3d-above {
+  margin: 0 0 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--bridge-panel-border);
+  background: var(--bridge-panel);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--bridge-text);
+}
+
+.bridge-quiz-page .embed3d-above strong {
+  color: var(--bridge-blue);
+  font-weight: 700;
+}
+
+.bridge-quiz-page .embed3d-above ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.bridge-quiz-page .embed3d-above .section-label {
+  margin: 0.45rem 0 0.1rem;
+  font-weight: 700;
+  color: var(--bridge-blue);
+  font-size: 0.8rem;
+}
+
+.bridge-quiz-page .fill {
+  background: linear-gradient(90deg, #5a9fd4, var(--bridge-blue));
+}
+
+.bridge-quiz-page .result-actions a.btn-link {
+  background: var(--bridge-blue);
+}
+
+.bridge-quiz-page .result-actions a.btn-link:hover {
+  background: #245f94;
+}

@@ -1,0 +1,26 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local verification / temp
+_verify/
+*.log
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (if added later)
+node_modules/
+
+# Local data snapshots (export manually when needed)
+临时数据库/*.json
+临时数据库/states/

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>桥梁计划 · 家长服务流程说明</title>
+  <link rel="stylesheet" href="./assets/bridge-theme.css" />
+  <style>
+    body.parent-flow-page {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      color: #1a1a1a;
+      background: linear-gradient(180deg, #a5a8c7 0%, #ebebef 55%, #f4f4f7 100%);
+    }
+    body.parent-flow-page.bridge-quiz-page::before { display: none !important; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 1.25rem 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(46, 117, 182, 0.1);
+      margin-bottom: 1.25rem;
+    }
+    .hero img { width: 52px; height: 52px; object-fit: contain; }
+    .hero .co { margin: 0.5rem 0 0; font-size: 0.78rem; color: #64748b; letter-spacing: 0.04em; }
+    .hero .slogan { margin: 0.35rem 0 0; font-size: 0.76rem; font-style: italic; color: #475569; }
+    .hero h1 { margin: 0.65rem 0 0; font-size: 1.45rem; color: #2e75b6; letter-spacing: 0.03em; }
+    .hero .lead {
+      margin: 0.75rem auto 0;
+      max-width: 36rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #475569;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-a { background: #2563eb; }
+    .dot-b { background: #0d9488; }
+    .dot-c { background: #d97706; }
+    .dot-you { background: #7c3aed; }
+    .dot-us { background: #2e75b6; }
+
+    .phase {
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(46, 117, 182, 0.08);
+    }
+    .phase-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .phase-a .phase-head { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .phase-b .phase-head { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .phase-c .phase-head { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .phase-badge {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .phase-sub {
+      margin: 0;
+      padding: 0 1.1rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 400;
+      opacity: 0.92;
+      line-height: 1.45;
+    }
+
+    .flow {
+      padding: 0.5rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 1.15rem;
+      top: 2.6rem;
+      bottom: -0.2rem;
+      width: 2px;
+      background: linear-gradient(180deg, #cbd5e1, #e2e8f0);
+    }
+    .step-num {
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #2e75b6;
+      color: #2e75b6;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+    .phase-b .step-num { border-color: #0d9488; color: #0d9488; }
+    .phase-c .step-num { border-color: #d97706; color: #d97706; }
+
+    .step-body h3 {
+      margin: 0 0 0.25rem;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+    .step-body p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #64748b;
+    }
+    .tags { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .tag-you { background: #ede9fe; color: #6d28d9; }
+    .tag-us { background: #dbeafe; color: #1d4ed8; }
+    .tag-both { background: #e0f2fe; color: #0369a1; }
+
+    .note-box {
+      margin: 0.75rem 1rem 1rem;
+      padding: 0.75rem 0.9rem;
+      background: rgba(255, 251, 235, 0.9);
+      border-left: 3px solid #f59e0b;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: #78350f;
+    }
+    .note-box strong { color: #b45309; }
+
+    .packages {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 14px;
+    }
+    .packages h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+      color: #2e75b6;
+      text-align: center;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+    .pkg-card {
+      padding: 0.75rem 0.85rem;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+    .pkg-card h4 { margin: 0 0 0.35rem; font-size: 0.88rem; color: #1e40af; }
+    .pkg-card .price { font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+    .pkg-card ul { margin: 0.35rem 0 0; padding-left: 1.1rem; color: #64748b; }
+
+    .foot {
+      margin-top: 1.25rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    .toolbar {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .toolbar button, .toolbar a {
+      display: inline-block;
+      margin: 0 0.25rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+    }
+    .toolbar .primary {
+      background: linear-gradient(135deg, #2e75b6, #2563eb);
+      color: #fff;
+      border: none;
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .toolbar { display: none; }
+      .phase, .hero, .packages { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="parent-flow-page bridge-quiz-page">
+  <div class="wrap">
+    <div class="toolbar">
+      <button type="button" class="primary" onclick="window.print()">打印 / 另存为 PDF</button>
+      <a href="./flow-tracker.html">内部流程跟进页</a>
+      <a href="./index.html">返回导航</a>
+    </div>
+
+    <header class="hero">
+      <img src="./assets/千殊logo.png" alt="千殊教育" />
+      <p class="co">千殊教育 TrillionSage</p>
+      <p class="slogan">—— 响应国家号召，培养未来高科技人才 ——</p>
+      <h1>「桥梁计划」家长服务流程说明</h1>
+      <p class="lead">
+        咨询正式开始前，向您说明全程如何推进。整体分为三个阶段；
+        具体服务项因所选套餐略有不同，但<strong>流程透明、节点清晰</strong>，学生与家长均可随时了解进展。
+      </p>
+    </header>
+
+    <div class="legend">
+      <span><i class="dot dot-you"></i> 学生 / 家长</span>
+      <span><i class="dot dot-us"></i> 桥梁计划团队</span>
+      <span><i class="dot dot-both"></i> 双方确认</span>
+    </div>
+
+    <!-- A -->
+    <section class="phase phase-a">
+      <div class="phase-head">
+        <span class="phase-badge">A</span>
+        <div>
+          <div>前期沟通 · 确认意愿与支付</div>
+          <p class="phase-sub">沟通了解需求后，确认套餐并锁定名额（约 1–3 个工作日）</p>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>初次沟通 · 了解孩子情况</h3>
+            <p>与引导助理沟通，了解年级、兴趣方向与咨询诉求，推荐合适套餐。</p>
+            <div class="tags"><span class="tag tag-both">双方沟通</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>选择套餐 · 确认服务内容与价格</h3>
+            <p>明确本次包含的服务（测验、专业推荐、学长咨询、心理辅导等）及合约总额。</p>
+            <div class="tags"><span class="tag tag-both">双方确认</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>填写基本信息</h3>
+            <p>登记来访时间、学生与家长信息，便于后续安排与档案留存。</p>
+            <div class="tags"><span class="tag tag-you">学生 / 家长填写</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>意愿确认</h3>
+            <p>学生确认自愿参与；未成年需家长一并确认，知情同意后方可进入下一环节。</p>
+            <div class="tags"><span class="tag tag-you">勾选确认</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>支付定金或全款</h3>
+            <p>
+              <strong>多数套餐：</strong>支付合约总额 <strong>10% 定金</strong> 锁定名额。<br />
+              <strong>数理素质测验【专业版】：</strong>一次性支付 <strong>全款 ¥499</strong>，无需定金。
+            </p>
+            <div class="tags"><span class="tag tag-us">我方确认到账</span><span class="tag tag-you">家长完成支付</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>【定金提示】</strong> 定金为法律规定的「定金」。若因个人原因放弃本次咨询，定金不予退还；
+        若因我方原因未能提供约定服务，我们将双倍返还定金。支付在官方渠道完成，流程表仅作到账确认。
+      </div>
+    </section>
+
+    <!-- B -->
+    <section class="phase phase-b">
+      <div class="phase-head">
+        <span class="phase-badge">B</span>
+        <div>
+          <div>过程跟进 · 协调安排与服务交付</div>
+          <p class="phase-sub">由引导助理全程跟进，按套餐依次完成测验、咨询等服务（视套餐约 1–4 周）</p>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>协调专业、学长与时间</h3>
+            <p>我方根据孩子情况匹配咨询专业与 985 硕博学长，与您协商确定咨询时间。</p>
+            <div class="tags"><span class="tag tag-us">我方安排</span><span class="tag tag-both">双方协调</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>支付剩余款项</h3>
+            <p>除「测验专业版」外，服务开始前需结清尾款（总额减去已付定金）。</p>
+            <div class="tags"><span class="tag tag-you">家长支付</span><span class="tag tag-us">我方确认</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>数理素质测验与专业推荐（如套餐含）</h3>
+            <p>完成 14 维专业版测验，获得素质报告与 Top5 理工专业推荐解读。</p>
+            <div class="tags"><span class="tag tag-you">学生完成测验</span><span class="tag tag-us">我方交付报告</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>1v1 学长在线咨询（如套餐含）</h3>
+            <p>腾讯会议进行，事前确认咨询问题；事后提供记录与学长寄语。每次咨询前后均有确认节点。</p>
+            <div class="tags"><span class="tag tag-both">双方确认</span><span class="tag tag-us">学长主讲</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>联盟心理辅导（白银 / 黄金套餐）</h3>
+            <p>预约联盟北大心理咨询师，线上完成心理辅导服务。</p>
+            <div class="tags"><span class="tag tag-us">我方安排</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C -->
+    <section class="phase phase-c">
+      <div class="phase-head">
+        <span class="phase-badge">C</span>
+        <div>
+          <div>服务完成 · 检验与确认</div>
+          <p class="phase-sub">全部约定服务完成后，双方确认结案并留存完整记录</p>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>服务完成检验</h3>
+            <p>我方按套餐逐项核对（测验、推荐、咨询、辅导等是否均已交付），汇总总时长与加时情况。</p>
+            <div class="tags"><span class="tag tag-us">我方检验</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>赠送配套产品</h3>
+            <p>按套餐赠送相应资料或复盘说明（如有），一并交付。</p>
+            <div class="tags"><span class="tag tag-us">我方安排</span></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>学生与家长确认完结</h3>
+            <p>确认全部服务已完成、信息无误；系统记录确认时间，并可导出完整服务流程表备查。</p>
+            <div class="tags"><span class="tag tag-you">勾选确认</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="packages">
+      <h2>套餐与流程对应一览</h2>
+      <div class="pkg-grid">
+        <article class="pkg-card">
+          <h4>1v1 专业咨询</h4>
+          <p class="price">¥1499 – ¥1899</p>
+          <ul>
+            <li>A：定金 10%</li>
+            <li>B：尾款 + 1 次学长咨询</li>
+            <li>C：完成确认</li>
+          </ul>
+        </article>
+        <article class="pkg-card">
+          <h4>数理素质测验【专业版】</h4>
+          <p class="price">¥499（全款）</p>
+          <ul>
+            <li>A：全款支付，无定金</li>
+            <li>B：测验 + Top5 专业推荐</li>
+            <li>C：完成确认</li>
+          </ul>
+        </article>
+        <article class="pkg-card">
+          <h4>教育规划【水晶套餐】</h4>
+          <p class="price">¥1999</p>
+          <ul>
+            <li>测验推荐 + 1 次咨询</li>
+            <li>定金 10% → 尾款 → 服务</li>
+          </ul>
+        </article>
+        <article class="pkg-card">
+          <h4>教育规划【白银套餐】</h4>
+          <p class="price">¥2499</p>
+          <ul>
+            <li>水晶内容 + 心理辅导</li>
+          </ul>
+        </article>
+        <article class="pkg-card">
+          <h4>教育规划【黄金套餐】</h4>
+          <p class="price">¥4799</p>
+          <ul>
+            <li>测验推荐 + 3 次咨询 + 心理辅导</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <p class="foot">
+      千殊教育 · 桥梁计划 · trillionsage.com<br />
+      本说明为咨询前展示用流程图，正式服务以双方确认的套餐与流程记录为准。
+    </p>
+  </div>
+</body>
+</html>

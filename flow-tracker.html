@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>桥梁计划 · 服务流程跟进</title>
+  <link rel="stylesheet" href="./assets/bridge-theme.css" />
+  <link rel="stylesheet" href="./flow-tracker.css" />
+</head>
+<body class="flow-page bridge-quiz-page">
+  <!-- 登录封面：双入口 -->
+  <div id="loginCover" class="login-cover" hidden>
+    <div class="login-bg"></div>
+    <div class="login-center">
+      <img src="./assets/千殊logo.png" alt="logo" class="login-logo" />
+      <h1 class="login-title">桥梁计划 · 教育咨询服务平台</h1>
+      <p class="login-slogan">—— 响应国家号召，培养未来高科技人才 ——</p>
+      <div class="login-card">
+        <h2>家庭咨询入口</h2>
+        <p class="login-hint">请输入我方引导员为您创建的「家庭联合码」进入您的专属服务流程。</p>
+        <input type="text" id="familyCodeInput" class="login-input" placeholder="家庭联合码（如 trillionsage-XXXX）" autocomplete="off" />
+        <button type="button" id="btnFamilyLogin" class="login-btn">进入服务</button>
+        <p id="familyLoginMsg" class="login-msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <!-- 右下角隐蔽的团队成员登录 -->
+    <div class="login-staff-corner">
+      <button type="button" id="btnStaffToggle" class="login-staff-toggle">团队成员登录</button>
+      <div id="staffPanel" class="login-staff-panel" hidden>
+        <h3>团队成员入口</h3>
+        <p class="login-hint">输入团队成员码登录后，进入服务流程管理页。</p>
+        <input type="text" id="teamCodeInput" class="login-input" placeholder="团队成员码" autocomplete="off" />
+        <button type="button" id="btnStaffLogin" class="login-btn">登录</button>
+        <p id="staffLoginMsg" class="login-msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 团队成员 · 服务流程管理页 -->
+  <div id="staffConsole" class="staff-console" hidden>
+    <header class="console-head">
+      <img src="./assets/千殊logo.png" alt="" class="console-logo" />
+      <div class="console-head-text">
+        <h1>服务流程管理</h1>
+        <p id="consoleWho" class="console-sub"></p>
+        <div class="guide-name-row">
+          <label for="guideNameInput">引导员昵称</label>
+          <input type="text" id="guideNameInput" class="guide-name-input" placeholder="如：王老师" maxlength="20" />
+          <button type="button" class="btn-secondary btn-sm" id="btnSaveGuide">保存昵称</button>
+          <span id="guideNameMsg" class="guide-name-msg" aria-live="polite"></span>
+        </div>
+      </div>
+      <button type="button" class="btn-secondary" id="btnConsoleLogout">退出登录</button>
+    </header>
+    <div class="console-toolbar">
+      <button type="button" class="btn-primary" id="btnCreateOrder">＋ 创建服务流程</button>
+      <button type="button" class="btn-secondary" id="btnExportDb">导出全部数据(JSON)</button>
+      <button type="button" class="btn-secondary" id="btnImportDb">导入数据(JSON)</button>
+      <input type="file" id="importDbFile" accept="application/json,.json" hidden />
+      <p id="consoleStatus" class="console-status" aria-live="polite"></p>
+    </div>
+    <div id="orderList" class="order-list"></div>
+  </div>
+
+  <!-- 流程跟进主应用 -->
+  <div id="app" class="flow-shell" hidden>
+    <aside class="flow-sidebar" aria-label="全流程进度">
+      <div id="sidebar" class="rail-scroll"></div>
+      <div class="rail-actions">
+        <button type="button" class="btn-secondary" id="btnSave">保存进度</button>
+        <button type="button" class="btn-secondary" id="btnBackConsole" hidden>返回管理页</button>
+        <button type="button" class="btn-danger" id="btnTerminate" hidden>终止服务</button>
+        <button type="button" class="btn-secondary" id="btnLogout">退出</button>
+      </div>
+    </aside>
+
+    <div class="flow-main">
+      <div id="terminatedBanner" class="terminated-banner" hidden></div>
+      <div id="mainHeader"></div>
+      <div id="stepHost"></div>
+
+      <div class="flow-nav flow-nav-bottom">
+        <button type="button" class="nav-btn" id="btnPrev">上一步</button>
+        <button type="button" class="nav-btn nav-next" id="btnNext">下一步</button>
+        <p id="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 协议 / 须知阅读弹窗 -->
+  <div id="agreementModal" class="agreement-modal" hidden>
+    <div class="agreement-backdrop" data-agreement-close></div>
+    <div class="agreement-dialog" role="dialog" aria-modal="true" aria-labelledby="agreementModalTitle">
+      <header class="agreement-modal-head">
+        <h2 id="agreementModalTitle" class="agreement-modal-title"></h2>
+        <button type="button" class="agreement-modal-close" id="btnAgreementClose" data-agreement-close aria-label="关闭">×</button>
+      </header>
+      <div id="agreementModalBody" class="agreement-modal-body" tabindex="0"></div>
+      <footer class="agreement-modal-foot">
+        <p id="agreementReadHint" class="agreement-read-hint" aria-live="polite"></p>
+        <label class="agreement-agree-row">
+          <input type="checkbox" id="agreementAgreeCheck" disabled />
+          <span id="agreementAgreeText" class="agreement-agree-label"></span>
+        </label>
+        <div class="agreement-modal-actions">
+          <button type="button" class="btn-secondary" id="btnAgreementCancel" data-agreement-close>关闭</button>
+          <button type="button" class="agreement-confirm-btn" id="btnAgreementConfirm" disabled>同意并继续</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="./flow-tracker.js?v=20260624a"></script>
+</body>
+</html>

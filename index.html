@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>桥梁计划 · 咨询流程表</title>
+  <link rel="stylesheet" href="./assets/bridge-theme.css" />
+  <style>
+    body { max-width: 720px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
+    h1 { color: #2e75b6; font-size: 1.4rem; }
+    .nav-links { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+    .nav-links a {
+      display: block; padding: 0.85rem 1rem; border-radius: 12px;
+      background: rgba(255,255,255,0.7); border: 1px solid rgba(46,117,182,0.25);
+      color: #1d4ed8; text-decoration: none; font-weight: 600;
+    }
+    .nav-links a:hover { background: #fff; }
+    .hint { margin-top: 1.5rem; font-size: 0.85rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <h1>桥梁计划 · 教育咨询服务流程平台</h1>
+  <p>千殊教育 TrillionSage — 咨询流程在线跟进（双端同步、合同确认、PDF 导出）</p>
+  <nav class="nav-links">
+    <a href="./flow-tracker.html">服务流程跟进（主应用）</a>
+    <a href="./parent-flow-display.html">家长流程说明（展示页）</a>
+    <a href="./README.md">项目说明 README</a>
+    <a href="./流程表.md">业务流程文字说明</a>
+  </nav>
+  <p class="hint">本地运行：在项目目录执行 <code>python -m http.server 8810 --bind 127.0.0.1</code>，再访问 <code>/flow-tracker.html</code>。</p>
+</body>
+</html>

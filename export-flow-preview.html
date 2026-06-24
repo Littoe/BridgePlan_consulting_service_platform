@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>咨询流程表 PDF · 渲染与导出校验</title>
+  <link rel="stylesheet" href="./assets/bridge-theme.css" />
+  <style>
+    body { margin: 0; background: #e2e8f0; }
+    body.export-preview-page::before { display: none !important; }
+    body.export-preview-page {
+      background: #e2e8f0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    }
+    .preview-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(238, 242, 247, 0.96);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.75rem 1rem;
+      backdrop-filter: blur(8px);
+    }
+    .preview-toolbar h1 { margin: 0 0 0.35rem; font-size: 1.05rem; color: #2e75b6; }
+    .preview-toolbar .step {
+      margin: 0 0 0.5rem;
+      font-size: 0.82rem;
+      color: #475569;
+      line-height: 1.55;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .toolbar-row button, .toolbar-row a.btn-link {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.86rem;
+      text-decoration: none;
+      display: inline-block;
+      line-height: 1.5;
+    }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #2e75b6, #2563eb); }
+    .btn-secondary { background: #fff; border: 1px solid #cbd5e1 !important; color: #334155; }
+    #status { margin-top: 0.55rem; font-size: 0.8rem; color: #64748b; min-height: 1.2em; }
+    #status.is-error { color: #b91c1c; }
+    #status.is-ok { color: #15803d; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) 1fr;
+      gap: 0;
+      min-height: calc(100vh - 120px);
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .form-panel {
+      background: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+      padding: 1rem;
+      overflow-y: auto;
+      max-height: calc(100vh - 100px);
+    }
+    .form-panel h2 {
+      margin: 0 0 0.75rem;
+      font-size: 0.95rem;
+      color: #2e75b6;
+    }
+    .form-section {
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .form-section h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea {
+      padding: 0.38rem 0.5rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: inherit;
+    }
+    .form-grid textarea { min-height: 2.4rem; resize: vertical; }
+    .form-grid .row-check {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .form-grid .row-check input { width: auto; }
+    .consult-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+    .consult-card h4 { margin: 0 0 0.45rem; font-size: 0.8rem; color: #2e75b6; }
+
+    .preview-panel {
+      padding: 1rem 1rem 2rem;
+      background: #cbd5e1;
+      overflow-y: auto;
+    }
+    .preview-note {
+      margin: 0 0 0.75rem;
+      font-size: 0.78rem;
+      color: #475569;
+      text-align: center;
+    }
+    .preview-frame {
+      margin: 0 auto;
+      width: fit-content;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="export-preview-page">
+  <div class="preview-toolbar">
+    <h1>教育咨询产品流程表 · PDF 校验（旧版）</h1>
+    <p class="step">
+      本页为初版静态校验，请优先使用 <a href="./flow-tracker.html"><strong>flow-tracker.html</strong></a>（套餐驱动 A/B/C 全流程跟进 + 实时进度 + 导出）。<br />
+      <strong>步骤 1 · 渲染模板校验</strong> · <strong>步骤 2 · 导出表单校验</strong>
+    </p>
+    <div class="toolbar-row">
+      <button type="button" class="btn-secondary" id="btnSampleMinor">填充示例（未成年）</button>
+      <button type="button" class="btn-secondary" id="btnSampleAdult">填充示例（已成年）</button>
+      <button type="button" class="btn-primary" id="btnRefresh">刷新预览</button>
+      <button type="button" class="btn-primary" id="btnExport">导出 PDF</button>
+      <a class="btn-secondary btn-link" href="./index.html">返回导航</a>
+    </div>
+    <p id="status" aria-live="polite"></p>
+  </div>
+
+  <div class="layout">
+    <aside class="form-panel">
+      <h2>关键信息填写</h2>
+      <form id="flowForm" autocomplete="off">
+        <section class="form-section">
+          <h3>来访与套餐</h3>
+          <div class="form-grid">
+            <label>来访时间 <input type="text" id="visitTime" placeholder="例：2026-05-22 14:30" /></label>
+            <label>来访姓名 <input type="text" id="visitorName" maxlength="40" /></label>
+            <label>来访年龄 <input type="text" id="visitorAge" maxlength="8" /></label>
+            <label>来访年级
+              <select id="grade">
+                <option value="">— 请选择 —</option>
+              </select>
+            </label>
+            <label class="row-check">
+              <input type="checkbox" id="visitorIsAdult" />
+              来访已成年（忽略家长相关项）
+            </label>
+            <label>家长姓名 <input type="text" id="parentName" maxlength="40" /></label>
+            <label>来访与家长关系 <input type="text" id="parentRelation" maxlength="20" /></label>
+            <label>选择套餐
+              <select id="packageChoice">
+                <option value="">— 请选择 —</option>
+              </select>
+            </label>
+            <label>来访意愿确认 <textarea id="visitorConsent" rows="2"></textarea></label>
+            <label>来访家长意愿确认 <textarea id="parentConsent" rows="2"></textarea></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3>定金</h3>
+          <div class="form-grid">
+            <label>定金支付（10%） <input type="text" id="depositPaid" /></label>
+            <label>定金支付时间 <input type="text" id="depositTime" /></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3>数理素质测验【专业版】</h3>
+          <div class="form-grid">
+            <label>测验时间 <input type="text" id="quizTime" /></label>
+            <label>测验结果链接 <input type="url" id="quizResultLink" placeholder="https://..." /></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3>咨询记录（3 次）</h3>
+          <div id="consultForms"></div>
+        </section>
+
+        <section class="form-section">
+          <h3>完成汇总</h3>
+          <div class="form-grid">
+            <label>总咨询时长 <input type="text" id="totalDuration" /></label>
+            <label>共补时 <input type="text" id="totalOvertime" /></label>
+            <label>咨询产品完成确认 <textarea id="completionConfirm" rows="2"></textarea></label>
+            <label>完成时间 <input type="text" id="completionTime" /></label>
+            <label>赠送产品 <textarea id="giftProducts" rows="2"></textarea></label>
+          </div>
+        </section>
+      </form>
+    </aside>
+
+    <main class="preview-panel">
+      <p class="preview-note">下方为 800px 宽流程表预览（与 PDF 导出宽度一致）</p>
+      <div class="preview-frame" id="previewHost"></div>
+    </main>
+  </div>
+
+  <script type="module">
+    import {
+      GRADE_OPTIONS,
+      PACKAGE_OPTIONS,
+      CONSULT_TYPE_OPTIONS,
+      OVERTIME_OPTIONS,
+      DEFAULT_CONSULT_METHOD,
+      collectFormDataFromDom,
+      applyFormDataToDom,
+    } from "./export-flow-shared.js";
+    import { generateMockFlowData } from "./export-flow-mock.js";
+    import { renderFlowInto, exportFlowElementToPdf } from "./export-flow-pdf.js";
+
+    const formEl = document.getElementById("flowForm");
+    const previewHost = document.getElementById("previewHost");
+    const statusEl = document.getElementById("status");
+    const consultForms = document.getElementById("consultForms");
+    const gradeEl = document.getElementById("grade");
+    const packageEl = document.getElementById("packageChoice");
+
+    let currentData = null;
+
+    function setStatus(msg, type = "") {
+      statusEl.textContent = msg;
+      statusEl.classList.remove("is-error", "is-ok");
+      if (type === "error") statusEl.classList.add("is-error");
+      if (type === "ok") statusEl.classList.add("is-ok");
+    }
+
+    function fillSelect(el, options) {
+      for (const opt of options) {
+        const o = document.createElement("option");
+        o.value = opt;
+        o.textContent = opt;
+        el.appendChild(o);
+      }
+    }
+
+    function buildConsultForms() {
+      consultForms.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        const card = document.createElement("div");
+        card.className = "consult-card";
+        card.innerHTML = `
+          <h4>咨询 ${i + 1}</h4>
+          <div class="form-grid">
+            <label>咨询事项
+              <select id="c${i}_type"><option value="">—</option></select>
+            </label>
+            <label>咨询专业 <input type="text" id="c${i}_major" /></label>
+            <label>咨询学长 <input type="text" id="c${i}_mentor" /></label>
+            <label>咨询时间 <input type="text" id="c${i}_time" placeholder="经双方协调" /></label>
+            <label>咨询方式 <input type="text" id="c${i}_method" value="${DEFAULT_CONSULT_METHOD}" /></label>
+            <label>咨询时长 <input type="text" id="c${i}_duration" /></label>
+            <label>是否加时
+              <select id="c${i}_overtime"><option value="">—</option></select>
+            </label>
+            <label>视频/音频记录 <input type="text" id="c${i}_recording" /></label>
+          </div>`;
+        consultForms.appendChild(card);
+        fillSelect(card.querySelector(`#c${i}_type`), CONSULT_TYPE_OPTIONS);
+        fillSelect(card.querySelector(`#c${i}_overtime`), OVERTIME_OPTIONS);
+      }
+    }
+
+    function refreshPreview() {
+      currentData = collectFormDataFromDom(formEl);
+      renderFlowInto(previewHost, currentData);
+      const name = currentData.visitorName || "（未填姓名）";
+      setStatus(`步骤 1 完成：已渲染流程表 · 来访 ${name} · 套餐 ${currentData.packageChoice || "未选"}`, "ok");
+    }
+
+    fillSelect(gradeEl, GRADE_OPTIONS);
+    fillSelect(packageEl, PACKAGE_OPTIONS);
+    buildConsultForms();
+
+    document.getElementById("btnRefresh").addEventListener("click", refreshPreview);
+    document.getElementById("btnSampleMinor").addEventListener("click", () => {
+      applyFormDataToDom(formEl, generateMockFlowData({ adult: false }));
+      refreshPreview();
+      setStatus("已填充未成年来访示例，请核对预览。", "ok");
+    });
+    document.getElementById("btnSampleAdult").addEventListener("click", () => {
+      applyFormDataToDom(formEl, generateMockFlowData({ adult: true }));
+      refreshPreview();
+      setStatus("已填充已成年来访示例（家长项应显示不适用）。", "ok");
+    });
+
+    document.getElementById("btnExport").addEventListener("click", async () => {
+      if (!currentData) refreshPreview();
+      const root = previewHost.querySelector(".flow-pdf-root");
+      if (!root) {
+        setStatus("步骤 2 失败：请先刷新预览。", "error");
+        return;
+      }
+      setStatus("步骤 2：正在导出 PDF…");
+      try {
+        const name = (currentData.visitorName || "咨询流程表").replace(/[\\/:*?"<>|]/g, "_");
+        await exportFlowElementToPdf(root, `${name}_桥梁计划_教育咨询流程表.pdf`);
+        setStatus("步骤 2 完成：PDF 已下载。请打开文件核对中文、三页分页与字段内容。", "ok");
+      } catch (e) {
+        console.error(e);
+        setStatus(e?.message || "导出失败", "error");
+      }
+    });
+
+    formEl.addEventListener("input", () => {
+      if (currentData) setStatus("表单已修改，请点击「刷新预览」后再导出。", "");
+    });
+
+    refreshPreview();
+  </script>
+</body>
+</html>
